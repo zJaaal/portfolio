@@ -28,6 +28,8 @@ export default defineConfig({
     site: 'https://zjaaal.dev',
     output: 'static',
     trailingSlash: 'always',
+    // Each page's CSS is small (about 6 KB gzipped), so it ships inside the HTML: no render-blocking request.
+    build: { inlineStylesheets: 'always' },
     i18n: {
         locales: LOCALES,
         defaultLocale: 'en',
