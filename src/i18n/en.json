@@ -50,5 +50,19 @@
     "lost.meta": "Off the map",
     "lost.title": "Off the map",
     "lost.body": "This stop isn't built yet, or never was. The road ends here, but the map is one step back.",
-    "lost.open": "Stops you can visit"
+    "lost.open": "Stops you can visit",
+    "footer.privacy": "Privacy",
+    "privacy.title": "Privacy",
+    "privacy.description": "What zjaaal.dev keeps and what it doesn't: no tracking, no ads, no analytics, no cookies.",
+    "privacy.lead": "No tracking, no ads, no analytics, no cookies. This site doesn't follow you around.",
+    "privacy.browser": "What your browser keeps",
+    "privacy.browser.body": "Two preferences, and only if you change them: the language you pick with the switch and the theme you pick with the toggle. They stay in your browser's local storage, so the site opens the way you left it.",
+    "privacy.browser.session": "While you move between pages, it also keeps two short-lived notes in that tab only: how you arrived, for the transition, and where you were on the page, so switching languages doesn't send you back to the top. They're gone once they're read.",
+    "privacy.browser.clear": "None of it is sent anywhere. Clearing this site's data in your browser erases all of it.",
+    "privacy.host": "Hosting",
+    "privacy.host.body": "Cloudflare serves this site. Like any host, it handles your IP address and your browser's request to deliver the page. I don't add analytics or tracking on top of that, and the fonts, images and videos all come from this same site.",
+    "privacy.host.link": "Cloudflare's privacy policy",
+    "privacy.email": "If you write to me",
+    "privacy.email.body": "If you email me@zjaaal.dev, Cloudflare forwards the message to my personal inbox. I use your address only to reply, and I don't share it with anyone.",
+    "privacy.updated": "Last updated: December 7, 2026"
 }

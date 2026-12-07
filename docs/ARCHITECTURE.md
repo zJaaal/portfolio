@@ -8,7 +8,6 @@ portfolio/
 ├── DESIGN.md                  Binding visual rules; values live in src/styles/tokens.json
 ├── docs/                      ARCHITECTURE.md, CODE_STANDARDS.md
 ├── scripts/                   build-tokens.ts, check-contrast.ts, check-budget.ts (+ constants.ts)
-├── worker/                    The edge entry: picks the locale for "/" (see Locale routing)
 ├── public/                    Files served as-is: favicon, robots.txt, fonts
 └── src/
     ├── pages/                 Routes. Thin files that read params and render a feature
@@ -60,10 +59,10 @@ pages → features → shared → i18n, styles, content
 ## Locale routing
 
 - **URLs:** every page exists at `/en/…` and `/es/…`, using Astro i18n with `prefixDefaultLocale: true`. Each page links its twin with `<link rel="alternate" hreflang>`, and both share an `x-default`.
-- **`/` is decided at the edge.** A small Worker (`worker/`, with `run_worker_first` for `/` only) picks the locale: the `lang` cookie if the visitor chose a language with the switch, otherwise English. The browser's language is deliberately ignored: English is the default (owner's call, 2026-11-18).
+- **`/` is decided on load.** `src/pages/index.astro` redirects before anything paints: to the language the visitor picked with the switch (`lang` in localStorage), else the first of `navigator.languages` the site speaks, else English (owner's call, 2026-12-07; it replaces the planned edge Worker). A `lang` cookie from earlier versions is carried over once and deleted.
 
   It then redirects with `302`. All other paths are static assets served without the Worker. With no Worker (for example, local `astro preview`), `/` renders a plain page linking both languages.
-- **Remembering:** the language selector is a real link to the twin page. Clicking it also sets the `lang` cookie (`shared/scripts/locale.ts`), so the next visit to `/` lands in the chosen language.
+- **Remembering:** the language selector is a real link to the twin page. Clicking it also saves `lang` in localStorage (`shared/scripts/locale.ts`), so the next visit to `/` lands in the chosen language. The site sets no cookies; `/[lang]/privacy/` says what the browser keeps.
 
 ## Theme
 

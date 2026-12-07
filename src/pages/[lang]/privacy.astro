@@ -1,0 +1,18 @@
+---
+import { LOCALES, useTranslations, type Locale } from '../../i18n';
+import { Layout } from '../../shared/components/Layout';
+import { Privacy } from '../../features/privacy/components/Privacy';
+
+export function getStaticPaths() {
+    return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = useTranslations(locale);
+---
+
+<Layout locale={locale} path="/privacy/" title={`${t('privacy.title')} · zJaaal`} description={t('privacy.description')}>
+    <main class="wrap">
+        <Privacy locale={locale} />
+    </main>
+</Layout>
