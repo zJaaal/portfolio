@@ -1,4 +1,5 @@
 ---
+import { localizedPath, useTranslations, type Locale } from '../../../i18n';
 import { EMAIL, LINKS } from '../../constants';
 import { Icon } from '../Icon';
 import styles from './Socials.module.css';
@@ -8,9 +9,11 @@ interface Props {
     label: string;
     /** Placement from the caller: margins, grid column. */
     class?: string;
+    /** The page's language. With it, the row ends with a quiet link to the privacy page. */
+    locale?: Locale;
 }
 
-const { label, class: className } = Astro.props;
+const { label, class: className, locale } = Astro.props;
 
 // Email first: it is the way to reach me. The other two leave the site, so they open a new tab with the arrow.
 const socials = [
@@ -20,18 +23,27 @@ const socials = [
 ] as const;
 ---
 
-<ul class:list={['meta', styles.socials, className]} aria-label={label}>
+<div class:list={['meta', styles.row, className]}>
+    <ul class={styles.socials} aria-label={label}>
+        {
+            socials.map((social) => (
+                <li>
+                    <a
+                        href={social.href}
+                        rel={social.external ? 'me noopener' : 'me'}
+                        target={social.external ? '_blank' : undefined}>
+                        {social.name}
+                        {social.external && <Icon name="arrowOutward" class={styles.out} />}
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
     {
-        socials.map((social) => (
-            <li>
-                <a
-                    href={social.href}
-                    rel={social.external ? 'me noopener' : 'me'}
-                    target={social.external ? '_blank' : undefined}>
-                    {social.name}
-                    {social.external && <Icon name="arrowOutward" class={styles.out} />}
-                </a>
-            </li>
-        ))
+        locale && (
+            <a class={styles.privacy} href={localizedPath(locale, '/privacy/')}>
+                {useTranslations(locale)('footer.privacy')}
+            </a>
+        )
     }
-</ul>
+</div>

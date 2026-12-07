@@ -1,4 +1,12 @@
-/* How to reach me: email, GitHub, LinkedIn. The same row closes every page. */
+/* How to reach me: email, GitHub, LinkedIn. The same row closes every page, with the privacy link
+   last and quieter: it's there for whoever looks, not competing with the ways to reach me. */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-6);
+}
+
 .socials {
     display: flex;
     flex-wrap: wrap;
@@ -31,4 +39,20 @@
 .out {
     width: 1em;
     height: 1em;
+}
+
+.privacy {
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.privacy:hover {
+    color: var(--color-dim);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.privacy:focus-visible {
+    outline: 0.125rem solid var(--color-focus);
+    outline-offset: 0.1875rem;
 }

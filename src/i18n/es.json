@@ -50,5 +50,19 @@
     "lost.meta": "Fuera del mapa",
     "lost.title": "Fuera del mapa",
     "lost.body": "Esta parada todavía no se construyó, o nunca existió. El camino se corta aquí, pero el mapa está a un paso.",
-    "lost.open": "Paradas que puedes visitar"
+    "lost.open": "Paradas que puedes visitar",
+    "footer.privacy": "Privacidad",
+    "privacy.title": "Privacidad",
+    "privacy.description": "Qué guarda zjaaal.dev y qué no: sin rastreo, sin publicidad, sin analytics, sin cookies.",
+    "privacy.lead": "Sin rastreo, sin publicidad, sin analytics, sin cookies. Este sitio no te sigue a ningún lado.",
+    "privacy.browser": "Lo que guarda tu navegador",
+    "privacy.browser.body": "Dos preferencias, y solo si las cambias: el idioma que eliges con el selector y el tema que eliges con el botón. Se quedan en el almacenamiento local de tu navegador, para que el sitio abra como lo dejaste.",
+    "privacy.browser.session": "Mientras pasas de una página a otra, también guarda dos notas de corta vida, solo en esa pestaña: cómo llegaste, para la transición, y dónde estabas en la página, para que cambiar de idioma no te devuelva arriba. Se borran apenas se leen.",
+    "privacy.browser.clear": "Nada de eso se envía a ningún lado. Si borras los datos de este sitio en tu navegador, desaparece todo.",
+    "privacy.host": "Alojamiento",
+    "privacy.host.body": "Cloudflare sirve este sitio. Como cualquier hosting, necesita tu dirección IP y la petición de tu navegador para entregarte la página. Yo no agrego analytics ni rastreo encima de eso, y las fuentes, imágenes y videos salen de este mismo sitio.",
+    "privacy.host.link": "La política de privacidad de Cloudflare",
+    "privacy.email": "Si me escribes",
+    "privacy.email.body": "Si escribes a me@zjaaal.dev, Cloudflare reenvía el mensaje a mi correo personal. Uso tu dirección solo para responderte, y no la comparto con nadie.",
+    "privacy.updated": "Última actualización: 7 de diciembre de 2026"
 }

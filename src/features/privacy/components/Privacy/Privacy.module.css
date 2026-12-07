@@ -1,0 +1,137 @@
+/* ---------- Privacy: a page to read, on my own muted road ---------- */
+/* The road runs down the left as on About; each answer is a checkpoint on it. */
+.privacy {
+    --rail: var(--route-boss-phone);
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+    padding: var(--space-8) 0 var(--space-16);
+}
+
+.road {
+    justify-self: center;
+    width: var(--route-dot);
+    background: linear-gradient(to bottom, var(--color-muted) var(--route-dot), transparent 0) 0 0 / var(--route-dot)
+        calc(var(--route-dot) + var(--route-dot-gap)) repeat-y;
+}
+
+.body {
+    min-width: 0;
+    max-width: var(--layout-measure);
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.back:hover {
+    color: var(--color-text);
+}
+
+.back:focus-visible,
+.link:focus-visible {
+    outline: 0.125rem solid var(--color-focus);
+    outline-offset: 0.1875rem;
+}
+
+.backIcon {
+    width: var(--space-3);
+    height: var(--space-3);
+}
+
+.header {
+    margin-top: var(--space-8);
+}
+
+.title {
+    font-family: var(--type-display-family);
+    font-size: var(--type-display-size);
+    font-weight: var(--type-display-weight);
+    line-height: var(--type-display-leading);
+    letter-spacing: var(--type-display-tracking);
+}
+
+.lead {
+    max-width: 44ch;
+    margin-top: var(--space-4);
+    font-size: var(--type-lead-size);
+    line-height: var(--type-lead-leading);
+    color: var(--color-dim);
+    text-wrap: pretty;
+}
+
+.section {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-12);
+}
+
+.section p {
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-leading);
+    color: var(--color-dim);
+    text-wrap: pretty;
+}
+
+.checkpoint {
+    position: relative;
+    font-family: var(--type-heading-family);
+    font-size: var(--type-heading-size);
+    font-weight: var(--type-heading-weight);
+    line-height: var(--type-heading-leading);
+    text-wrap: balance;
+}
+
+/* The checkpoint node, on the road. */
+.checkpoint::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * (var(--col-gap) + var(--rail) / 2));
+    top: calc(var(--type-heading-leading) * 0.5em);
+    width: var(--space-4);
+    height: var(--space-4);
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: var(--route-node-ring) solid var(--color-muted);
+    background: var(--color-bg);
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-text);
+    text-decoration-color: var(--color-muted);
+    text-underline-offset: 0.2em;
+}
+
+.link:hover {
+    color: var(--color-station);
+    text-decoration-color: currentColor;
+}
+
+.updated {
+    margin-top: var(--space-12);
+    color: var(--color-muted);
+}
+
+.footer {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-hairline);
+}
+
+@media (min-width: 40em) {
+    .privacy {
+        --rail: var(--route-boss);
+    }
+}
+
+.out {
+    width: 1em;
+    height: 1em;
+}

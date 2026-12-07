@@ -1,15 +1,19 @@
-import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE_S, SCROLL_KEY } from '../constants';
+import { LOCALE_STORAGE_KEY, SCROLL_KEY } from '../constants';
 import { prefersReducedMotion } from './motion';
 import { go } from './navigate';
 
 /**
- * Remembers the language the visitor picks, so the next visit to "/" lands there. The pill's thumb
+ * Remembers the language the visitor picks (localStorage, no cookie), so the next visit to "/" lands there. The pill's thumb
  * slides toward the new language as the page dissolves into it (the page transition every
  * navigation gets) while the header holds still. Nothing delays the navigation.
  */
 for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-locale-link]')) {
     link.addEventListener('click', (event) => {
-        document.cookie = `${LOCALE_COOKIE}=${link.hreflang}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE_S}; samesite=lax`;
+        try {
+            localStorage.setItem(LOCALE_STORAGE_KEY, link.hreflang);
+        } catch {
+            // ignoreStorageBlocked: "/" falls back to the browser's language
+        }
 
         const pill = link.closest<HTMLElement>('[data-current]');
         const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;

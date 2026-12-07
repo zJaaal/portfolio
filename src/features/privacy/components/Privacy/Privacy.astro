@@ -1,0 +1,62 @@
+---
+import { Icon } from '../../../../shared/components/Icon';
+import { localizedPath, useTranslations, type Locale } from '../../../../i18n';
+import { PixelIcon } from '../../../../shared/components/PixelIcon';
+import { Socials } from '../../../../shared/components/Socials';
+import styles from './Privacy.module.css';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const CLOUDFLARE_PRIVACY = 'https://www.cloudflare.com/privacypolicy/';
+---
+
+<!-- A quiet page to read: my muted road down the side, one checkpoint per answer. -->
+<article class={styles.privacy}>
+    <span class={styles.road} aria-hidden="true"></span>
+
+    <div class={styles.body}>
+        <a class={styles.back} href={localizedPath(locale)}>
+            <span class={styles.backIcon} aria-hidden="true"><PixelIcon name="back" /></span>
+            <span class="meta">{t('work.back')}</span>
+        </a>
+
+        <header class={styles.header}>
+            <h1 class={styles.title}>{t('privacy.title')}</h1>
+            <p class={styles.lead}>{t('privacy.lead')}</p>
+        </header>
+
+        <section class={styles.section} aria-labelledby="privacy-browser">
+            <h2 class={styles.checkpoint} id="privacy-browser">{t('privacy.browser')}</h2>
+            <p>{t('privacy.browser.body')}</p>
+            <p>{t('privacy.browser.session')}</p>
+            <p>{t('privacy.browser.clear')}</p>
+        </section>
+
+        <section class={styles.section} aria-labelledby="privacy-host">
+            <h2 class={styles.checkpoint} id="privacy-host">{t('privacy.host')}</h2>
+            <p>{t('privacy.host.body')}</p>
+            <p>
+                <a class={styles.link} href={CLOUDFLARE_PRIVACY} rel="noopener" target="_blank">
+                    {t('privacy.host.link')}
+                    <Icon name="arrowOutward" class={styles.out} />
+                </a>
+            </p>
+        </section>
+
+        <section class={styles.section} aria-labelledby="privacy-email">
+            <h2 class={styles.checkpoint} id="privacy-email">{t('privacy.email')}</h2>
+            <p>{t('privacy.email.body')}</p>
+        </section>
+
+        <p class={`meta ${styles.updated}`}>{t('privacy.updated')}</p>
+
+        <footer class={styles.footer}>
+            <Socials label={t('footer.socials')} />
+        </footer>
+    </div>
+</article>
